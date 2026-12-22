@@ -319,7 +319,8 @@
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; } // setting it blanks the canvas
     gl.viewport(0, 0, canvas.width, canvas.height);
     wake();
   }
