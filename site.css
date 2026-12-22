@@ -125,8 +125,16 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
 .foot-in { max-width: 62rem; margin: 0 auto; padding: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 .foot-in nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 footer a { color: var(--muted); }
+.copyleft { display: inline-block; transform: scaleX(-1); }
 
 @media (max-width: 720px) {
+  .top-in { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 6px; padding: 12px 20px 0; }
+  .brand { align-self: flex-start; }
+  .top nav { flex-wrap: nowrap; gap: 22px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { flex: none; padding: 10px 0; }
+  .top nav a:last-child { margin-right: 48px; }
+  .foot-in nav a { padding: 6px 0; }
   body { font-size: 16px; }
   main { padding-top: 28px; }
   h1 { font-size: 28px; }
@@ -138,3 +146,100 @@ footer a { color: var(--muted); }
   .docs-nav a { border: 0; padding: 2px 0; }
   .docs-nav a[aria-current="page"] { box-shadow: inset 0 -2px var(--clay); }
 }
+
+/* Dated lists: news, issues, compatibility. */
+.feed { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--line); }
+.feed li { border-bottom: 1px solid var(--line); }
+.feed a { display: block; padding: 14px 0; color: var(--fg); text-decoration: none; }
+.feed a:hover .title { text-decoration: underline; text-decoration-color: var(--clay); text-underline-offset: 4px; }
+.feed .meta, .post .meta { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 14px; color: var(--muted); }
+.feed .none { padding: 14px 0; }
+.feed .title { display: block; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.status { --s: var(--muted); display: inline-flex; align-items: center; gap: 7px; color: var(--s); font-weight: 600; white-space: nowrap; }
+.status::before { content: ""; width: 9px; height: 9px; background: currentColor; }
+.status.works { --s: #2d7243; }
+.status.partly { --s: #8a5a00; }
+.status.broken { --s: #b52f1d; }
+.status.untested::before { background: none; border: 2px solid currentColor; }
+@media (prefers-color-scheme: dark) { .status.works { --s: #74c78c; } .status.partly { --s: #e3b04f; } .status.broken { --s: #f07a64; } }
+.post { padding: 22px 0 8px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.post h2 { border: 0; margin: 2px 0 10px; padding: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 24px 0 16px; }
+.filters[hidden] { display: none; }
+.filters label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.filters input, .filters select { font: inherit; font-size: 16px; min-height: 42px; padding: 6px 10px; color: var(--fg); background: var(--bg); border: 1px solid var(--muted); border-radius: 4px; }
+.filters input { width: 17rem; max-width: 100%; }
+#compat { display: table; }
+#compat td { padding: 12px 20px 12px 0; }
+#compat tr:target td, .post:target .name { color: var(--link); }
+#compat .name { font-weight: 600; }
+#compat time { white-space: nowrap; }
+@media (max-width: 720px) {
+  #compat, #compat tbody, #compat tr, #compat td { display: block; }
+  #compat thead { display: none; }
+  #compat tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  #compat tr[hidden] { display: none; }
+  #compat td { border: 0; padding: 1px 0; }
+}
+
+/* Always dark. The home page adds the moving starfield (.home), the rest get a still, dimmer one (.calm). */
+.night {
+  color-scheme: dark;
+  --bg: #050303; --soft: #1a0e0b; --line: rgba(255, 226, 210, .17); --fg: #f7f0e8; --muted: #c0b0a5; --link: #ff9680; --code: #24150f;
+  background: #050303;
+}
+.night body { background: none; }
+.night .status.works { --s: #74c78c; }
+.night .status.partly { --s: #e3b04f; }
+.night .status.broken { --s: #f07a64; }
+.sky-back { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#050303 30%, #1c0a07 72%, #3a120b); }
+.calm .sky-back { background: url(assets/stars.svg) 50% 0 / 1200px 900px, linear-gradient(#050303 45%, #120705 80%, #210c08); }
+.calm h2, .calm .toc, .calm .facts { border-color: rgba(255, 226, 210, .14); }
+.sky { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; }
+.sky.on { opacity: 1; }
+.night .top { background: #0d0705; }
+.home main { padding-top: 0; }
+.home h2 { font-size: 30px; border: 0; margin: 0 0 20px; padding: 0; }
+.home section { margin-top: 112px; }
+.night .btn { background: #1a0e0b; border-color: rgba(255, 226, 210, .3); min-height: 44px; padding: 9px 18px; }
+.night .btn.main { background: #c93422; border-color: #c93422; }
+.home figure.shot { margin: 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px; min-height: min(760px, calc(100vh - 63px)); }
+.hero h1 { font-size: clamp(42px, 6vw, 68px); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero .lead { font-size: 20px; color: var(--fg); }
+.mark-slot { aspect-ratio: 1; width: 100%; max-width: 460px; justify-self: center; }
+.feeds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 88px 56px; }
+.feeds section { margin: 0; }
+.feeds .wide { grid-column: 1 / -1; }
+.home .stats { max-width: none; background: rgba(13, 7, 5, .72); }
+.home .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); align-items: center; gap: 40px; padding-bottom: 60px; }
+.night footer { background: #0d0705; }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: calc(100svh - 104px); padding: 8px 0 32px; gap: 8px; text-align: center; }
+  .hero .mark-slot { order: -1; max-width: min(84vw, 44svh); }
+  .hero h1 { margin-inline: auto; font-size: clamp(38px, 11vw, 60px); }
+  .hero .lead, .hero .note { max-width: 26rem; margin-inline: auto; text-wrap: balance; }
+  .home .actions { justify-content: center; margin-bottom: 0; }
+  .home .actions .btn { flex: 1 1 11.5rem; max-width: 18rem; text-align: center; }
+  .home figure.shot .frame { margin: 0 -20px; }
+  .home figure.shot img { width: 100%; border-width: 1px 0; border-radius: 0; }
+  .home .cards { grid-template-columns: minmax(0, 1fr); }
+  .feeds, .join { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .join { gap: 24px; text-align: center; padding-bottom: 40px; }
+  .join .mark-slot { justify-self: center; max-width: 260px; }
+  .home section { margin-top: 80px; }
+  .home .feeds section { margin: 0; }
+}
+/* sky.js puts the home page screenshot together from pieces, then shows this one. */
+.frame.drawing img { opacity: var(--seen); will-change: opacity; }
+@media (prefers-reduced-motion: reduce) { .sky { transition: none; } }
+/* The headline fades in left to right while sky.js gathers sparks on it. The
+   text under it and the buttons fade in while the last sparks settle into the mark. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { width: fit-content; -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat; mask: linear-gradient(90deg, #000 40%, transparent 60%) 0 0 / 250% 100% no-repeat; animation: gather .7s linear .15s both; }
+  .hero h1 ~ * { animation: arrive .5s ease-out .8s both; }
+  .hero h1 ~ :last-child { animation-delay: .9s; }
+}
+@keyframes arrive { from { opacity: 0; } }
+@keyframes gather { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" class="night calm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compatibility | Taoci GNU/Linux</title>
+<meta name="description" content="Which machines, desktops and apps have been tried with Taoci GNU/Linux.">
+<link rel="canonical" href="https://taocilinux.org/compatibility/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#050303">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="sky-back" aria-hidden="true"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../"><img src="../assets/taoci-logo-full-on-dark.svg" alt="Taoci GNU/Linux" width="135" height="34"></a>
+    <nav aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../Linux/">Distribution</a>
+      <a href="../news/">News</a>
+      <a href="../issues/">Issues</a>
+      <a href="../compatibility/" aria-current="page">Compatibility</a>
+      <a href="https://glaze.mandrusia.com/">Glaze</a>
+      <a href="https://iso.taocilinux.org/">Download</a>
+      <a href="https://github.com/taocilinux">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main>
+<h1>Compatibility</h1>
+<p class="lead">What has been tried with Taoci so far. It is a short list, and nothing on it ran on real hardware yet.</p>
+<p class="actions"><a class="btn main" href="https://github.com/taocilinux/taoci-gnu-linux/issues/new?title=Compatibility%3A%20&amp;body=Machine%20or%20app%3A%0AISO%20build%3A%0AWhat%20works%3A%0AWhat%20does%20not%3A">Report a result</a></p>
+<div class="filters" id="filters" hidden>
+  <label>Search <input id="q" type="search" autocomplete="off"></label>
+  <label>Status <select id="st"><option value="">All</option><option value="works">Works</option><option value="partly">Partly tested</option><option value="untested">Untested</option></select></label>
+</div>
+<table id="compat">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Checked</th></tr></thead>
+<tbody>
+<tr id="x86-64-vm" data-entry data-tag="Machine"><td class="name">x86_64 virtual machine (KVM)</td><td>Machine</td><td><span class="status works">Works</span></td><td>The nightly ISO boots to the desktop with 4 GB and 8 GB of RAM. <a href="https://github.com/taocilinux/taoci-infra/pull/18">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="kde-plasma" data-entry data-tag="Desktop"><td class="name">KDE Plasma</td><td>Desktop</td><td><span class="status works">Works</span></td><td>Automatic login into the desktop, in KVM. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/39">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="gnome" data-entry data-tag="Desktop"><td class="name">GNOME</td><td>Desktop</td><td><span class="status works">Works</span></td><td>Automatic login into the desktop, in KVM. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/39">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="xfce" data-entry data-tag="Desktop"><td class="name">Xfce</td><td>Desktop</td><td><span class="status works">Works</span></td><td>Automatic login into the desktop, in KVM. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/39">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="cinnamon" data-entry data-tag="Desktop"><td class="name">Cinnamon</td><td>Desktop</td><td><span class="status partly">Partly tested</span></td><td>Installs, but nobody has logged in to it. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/33">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="mate" data-entry data-tag="Desktop"><td class="name">MATE</td><td>Desktop</td><td><span class="status partly">Partly tested</span></td><td>Installs, but nobody has logged in to it. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/33">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="lxqt" data-entry data-tag="Desktop"><td class="name">LXQt</td><td>Desktop</td><td><span class="status partly">Partly tested</span></td><td>Installs, but nobody has logged in to it. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/33">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="wifi-bluetooth" data-entry data-tag="Hardware"><td class="name">Wi-Fi and Bluetooth</td><td>Hardware</td><td><span class="status untested">Untested</span></td><td>The virtual machines have neither. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/40">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="laptop-controls" data-entry data-tag="Hardware"><td class="name">Battery and screen brightness</td><td>Hardware</td><td><span class="status untested">Untested</span></td><td>The virtual machines have neither. <a href="https://github.com/taocilinux/taoci-gnu-linux/pull/40">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="x86-64-pc" data-entry data-tag="Machine"><td class="name">x86_64 PC or laptop</td><td>Machine</td><td><span class="status untested">Untested</span></td><td>Nobody has reported a run on real hardware. <a href="https://github.com/taocilinux/taoci-gnu-linux#readme">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="arm64-vm" data-entry data-tag="Machine"><td class="name">ARM64 virtual machine (QEMU)</td><td>Machine</td><td><span class="status works">Works</span></td><td>Taoci is developed and tested on it. <a href="https://github.com/taocilinux/taoci-gnu-linux#readme">Source</a></td><td><time datetime="2026-12-22">22 December 2026</time></td></tr>
+<tr id="chromium" data-entry data-tag="App"><td class="name">Chromium</td><td>App</td><td><span class="status works">Works</span></td><td>Opens, tiles and snaps in Glaze. <a href="https://github.com/taocilinux/GlazeDE/pull/25">Source</a></td><td><time datetime="2026-12-18">18 December 2026</time></td></tr>
+<tr id="foot" data-entry data-tag="App"><td class="name">Foot</td><td>App</td><td><span class="status works">Works</span></td><td>Opens and tiles in Glaze. <a href="https://github.com/taocilinux/GlazeDE/pull/25">Source</a></td><td><time datetime="2026-12-18">18 December 2026</time></td></tr>
+</tbody>
+</table>
+<p id="none" hidden>Nothing matches. If you tried it, report a result and it gets added.</p>
+</main>
+<footer>
+  <div class="foot-in">
+    <span><span class="copyleft" aria-hidden="true">&copy;</span> Copyleft 2026 Taoci GNU/Linux, text and images <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="license">GPL 3.0 or later</a>. Based on Debian, not affiliated with the Debian Project.</span>
+    <nav aria-label="Footer">
+      <a href="../Linux/">Distribution</a>
+      <a href="https://glaze.mandrusia.com/">Glaze</a>
+      <a href="https://repo.taocilinux.org/">APT repository</a>
+      <a href="https://github.com/taocilinux">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="../lists.js" defer></script>
+</body>
+</html>

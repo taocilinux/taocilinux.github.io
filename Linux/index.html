@@ -1,63 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="night calm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taoci GNU/Linux 26.11</title>
-<meta name="description" content="Taoci GNU/Linux 26.11: A Debian-based distro with the Glaze desktop and Glaze apps.">
+<title>Taoci GNU/Linux 26.12</title>
+<meta name="description" content="Taoci GNU/Linux 26.12: A Debian-based distro with the Glaze desktop and Glaze apps.">
 <link rel="canonical" href="https://taocilinux.org/Linux/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#050303">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
+<div class="sky-back" aria-hidden="true"></div>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="../"><picture><source srcset="../assets/taoci-logo-full-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="../assets/taoci-logo-full.svg" alt="Taoci GNU/Linux" width="135" height="34"></picture></a>
+    <a class="brand" href="../"><img src="../assets/taoci-logo-full-on-dark.svg" alt="Taoci GNU/Linux" width="135" height="34"></a>
     <nav aria-label="Main">
       <a href="../">Home</a>
       <a href="../Linux/" aria-current="page">Distribution</a>
-      <a href="https://glaze.mandrusia.tech/">Glaze</a>
-      <a href="https://repo.taocilinux.org/">APT repository</a>
+      <a href="../news/">News</a>
+      <a href="../issues/">Issues</a>
+      <a href="../compatibility/">Compatibility</a>
+      <a href="https://glaze.mandrusia.com/">Glaze</a>
+      <a href="https://iso.taocilinux.org/">Download</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
   </div>
 </header>
 <main>
 <div class="prose">
-<h1>Taoci GNU/Linux 26.11</h1>
-<p class="lead">Debian 13 with the Glaze desktop and a set of everyday apps styled to match it.</p>
+<h1>Taoci GNU/Linux 26.12</h1>
+<p class="lead">Debian testing with the Glaze desktop and a set of everyday apps styled to match it.</p>
 <dl class="facts">
-  <div><dt>Base</dt><dd>Debian 13 (trixie)</dd></div>
+  <div><dt>Base</dt><dd>Debian testing</dd></div>
   <div><dt>Desktop</dt><dd>GlazeDE</dd></div>
   <div><dt>Architectures</dt><dd>x86_64, ARM64</dd></div>
   <div><dt>Stage</dt><dd>Early beta</dd></div>
 </dl>
-<p class="actions"><a class="btn main" href="https://github.com/taocilinux/taoci-gnu-linux/blob/beta/build/README.md">ISO build guide</a> <a class="btn" href="https://github.com/taocilinux/taoci-gnu-linux">Source</a></p>
+<p class="actions"><a class="btn main" href="https://iso.taocilinux.org/">Download the ISO</a> <a class="btn" href="https://github.com/taocilinux/taoci-gnu-linux/blob/beta/build/README.md">Build guide</a> <a class="btn" href="https://github.com/taocilinux/taoci-gnu-linux">Source</a></p>
 </div>
 <figure class="shot">
-  <img src="assets/applications.webp" alt="Glaze Start menu with an alphabetical app list and pinned terracotta tiles" width="1274" height="792">
-  <figcaption>The Start menu: apps in alphabetical order on the left, pinned tiles on the right.</figcaption>
+  <img src="assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in dark mode, with the start menu, fastfetch in a terminal and the file manager open" width="1600" height="1000">
+  <figcaption>Taoci GNU/Linux 26.12 with Glaze in dark mode: Start menu, terminal and Files. x86_64 build in QEMU.</figcaption>
 </figure>
 <div class="prose">
 <h2>What is included</h2>
 <dl class="defs">
-  <dt>Debian 13 base</dt><dd>The standard Debian kernel, packages, APT and security updates.</dd>
+  <dt>Debian testing base</dt><dd>Debian packages and APT, with our own kernel.</dd>
   <dt>Glaze desktop</dt><dd>Wayland panel, Start menu, window manager and a GTK4 Settings app.</dd>
   <dt>Apps</dt><dd>Files, Terminal, Text, Calculator, Monitor, Viewer and Taoci Store. They keep their upstream GPL licences and use the Glaze Clay colours.</dd>
-  <dt>Live ISO</dt><dd>Build scripts that produce an x86_64 live image from the repository.</dd>
+  <dt>Live ISO</dt><dd>An x86_64 live image with an installer, and the scripts to build it yourself.</dd>
   <dt>APT repository</dt><dd>Installed systems get Taoci packages from the <a href="https://repo.taocilinux.org/">Taoci APT repository</a>, already enabled.</dd>
 </dl>
 </div>
-<figure class="shot">
-  <img src="assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in QEMU, with a terminal open" width="1275" height="793">
-  <figcaption>The desktop with a terminal, ARM64 build in QEMU.</figcaption>
-</figure>
 <div class="prose">
 <h2>Status</h2>
-<p>Taoci is a hobby project and there are no prebuilt ISOs yet. ARM64 builds are tested in QEMU regularly. The x86_64 ISO builds from source but has not been tested on bare metal.</p>
+<p>Taoci is a hobby project in early beta. The x86_64 ISO and the ARM64 builds are tested in virtual machines, nobody has reported a run on real hardware yet.</p>
 <p>To build an image or report a bug, clone the repository and follow <code>build/README.md</code>:</p>
 <pre>git clone https://github.com/taocilinux/taoci-gnu-linux.git
 cd taoci-gnu-linux
@@ -66,10 +65,10 @@ less build/README.md</pre>
 </main>
 <footer>
   <div class="foot-in">
-    <span>&copy; 2026 Taoci GNU/Linux. Based on Debian, not affiliated with the Debian Project.</span>
+    <span><span class="copyleft" aria-hidden="true">&copy;</span> Copyleft 2026 Taoci GNU/Linux, text and images <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="license">GPL 3.0 or later</a>. Based on Debian, not affiliated with the Debian Project.</span>
     <nav aria-label="Footer">
       <a href="../Linux/">Distribution</a>
-      <a href="https://glaze.mandrusia.tech/">Glaze</a>
+      <a href="https://glaze.mandrusia.com/">Glaze</a>
       <a href="https://repo.taocilinux.org/">APT repository</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
