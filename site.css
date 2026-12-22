@@ -192,7 +192,8 @@ footer a { color: var(--muted); }
 .night .status.works { --s: #74c78c; }
 .night .status.partly { --s: #e3b04f; }
 .night .status.broken { --s: #f07a64; }
-.sky-back { position: fixed; inset: 0; z-index: -1; background: linear-gradient(#050303 30%, #1c0a07 72%, #3a120b); }
+/* As tall as the window gets once a phone hides its address bar, or a bare strip shows below it. */
+.sky-back { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1; background: linear-gradient(#050303 30%, #1c0a07 72%, #3a120b); }
 .calm .sky-back { background: url(assets/stars.svg) 50% 0 / 1200px 900px, linear-gradient(#050303 45%, #120705 80%, #210c08); }
 .calm h2, .calm .toc, .calm .facts { border-color: rgba(255, 226, 210, .14); }
 .sky { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; }
