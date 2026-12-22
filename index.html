@@ -1,79 +1,111 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="night home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taoci GNU/Linux</title>
-<meta name="description" content="Taoci GNU/Linux is a Debian 13 distribution with its own desktop, Glaze.">
+<meta name="description" content="Taoci GNU/Linux is a rolling distribution based on Debian testing, with its own desktop, Glaze.">
 <link rel="canonical" href="https://taocilinux.org/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#050303">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="sky-back" aria-hidden="true"><canvas class="sky"></canvas></div>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="./"><picture><source srcset="assets/taoci-logo-full-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/taoci-logo-full.svg" alt="Taoci GNU/Linux" width="135" height="34"></picture></a>
+    <a class="brand" href="./"><img src="assets/taoci-logo-full-on-dark.svg" alt="Taoci GNU/Linux" width="135" height="34"></a>
     <nav aria-label="Main">
       <a href="./" aria-current="page">Home</a>
-      <a href="Linux/">Taoci GNU/Linux</a>
-      <a href="https://glaze.mandrusia.tech/">Glaze</a>
-      <a href="https://iso.taocilinux.org/">ISO repo</a>
-      <a href="https://repo.taocilinux.org/">APT repo</a>
+      <a href="Linux/">Distribution</a>
+      <a href="news/">News</a>
+      <a href="issues/">Issues</a>
+      <a href="compatibility/">Compatibility</a>
+      <a href="https://glaze.mandrusia.com/">Glaze</a>
+      <a href="https://iso.taocilinux.org/">Download</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
   </div>
 </header>
 <main>
-<div class="prose">
-<h1 class="logo-title"><picture><source srcset="assets/taoci-logo-full-on-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/taoci-logo-full.svg" alt="Taoci GNU/Linux" width="381" height="96"></picture></h1>
-<p class="lead">A Debian-based distribution with a familiar desktop.</p>
-<dl class="facts">
-  <div><dt>Release</dt><dd>26.11, early beta</dd></div>
-  <div><dt>Desktop</dt><dd>GlazeDE</dd></div>
-</dl>
-<p class="actions"><a class="btn main" href="Linux/">About the distribution</a> <a class="btn" href="https://github.com/taocilinux">Source on GitHub</a></p>
-<section class="stats" aria-label="Project activity">
+<div class="hero">
+  <div>
+    <h1>Taoci GNU/Linux</h1>
+    <p class="lead">A rolling distribution based on Debian testing, with its own desktop, Glaze.</p>
+    <p class="note">Early beta. Tested in virtual machines, not on real hardware yet.</p>
+    <p class="actions"><a class="btn main" href="https://iso.taocilinux.org/">Download the ISO</a> <a class="btn" href="Linux/">About the distribution</a></p>
+  </div>
+  <div class="mark-slot first" aria-hidden="true"></div>
+</div>
+<figure class="shot">
+  <div class="frame"><img src="Linux/assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in dark mode, with the start menu, fastfetch in a terminal and the file manager open" width="1600" height="1000"></div>
+  <figcaption>Taoci GNU/Linux 26.12 with Glaze in dark mode, running in QEMU.</figcaption>
+</figure>
+<section class="feeds">
+<section>
+<h2>News</h2>
+<ul class="feed" data-latest="news/"><li><a href="news/"><span class="title">Open the news page</span></a></li></ul>
+<a class="btn" href="news/">All news</a>
+</section>
+<section>
+<h2>Issues</h2>
+<ul class="feed" data-latest="issues/" data-live="stats.json"><li><a href="issues/"><span class="title">Open the issues page</span></a></li></ul>
+<a class="btn" href="issues/">All issues</a>
+</section>
+<section class="wide">
+<h2>Compatibility</h2>
+<ul class="feed" data-latest="compatibility/"><li><a href="compatibility/"><span class="title">Open the compatibility page</span></a></li></ul>
+<a class="btn" href="compatibility/">All machines, desktops and apps</a>
+</section>
+</section>
+<section>
+<h2>Projects</h2>
+<ul class="cards">
+  <li><h3><a href="Linux/">Taoci GNU/Linux</a></h3><p>Debian testing with Glaze, our own kernel, themed apps and an installer.</p></li>
+  <li><h3><a href="https://glaze.mandrusia.com/desktop/">GlazeDE</a></h3><p>Wayland desktop with a bottom taskbar, a Start menu and a GTK4 Settings app.</p></li>
+  <li><h3><a href="https://github.com/taocilinux/raku">Raku</a></h3><p>Phone and tablet shell, in early development. It replaces Glaze Mobile.</p></li>
+  <li><h3><a href="https://repo.taocilinux.org/">APT repository</a></h3><p>Signed Debian repository for Taoci packages: forky (testing) and trixie, amd64 and arm64.</p></li>
+</ul>
+</section>
+<section aria-labelledby="activity">
+<h2 id="activity">Activity</h2>
+<div class="stats">
   <div><span class="n" id="s-commits">–</span><span class="l">commits in the last 30 days</span><span class="sub" id="s-total"></span></div>
   <div><span class="n" id="s-last">–</span><span class="l" id="s-last-l">since the last commit</span></div>
   <div><span class="n" id="s-pkgs">–</span><span class="l">packages in the APT repository</span></div>
   <div><span class="n" id="s-apt">–</span><span class="l">since the APT repository was updated</span></div>
+</div>
+<p class="note stats-src">From the <a href="https://github.com/taocilinux">GitHub organisation</a>, updated hourly, and the <a href="https://repo.taocilinux.org/">APT repository</a>.</p>
 </section>
-<p class="note stats-src">Live from the <a href="https://github.com/taocilinux">GitHub organisation</a> and the <a href="https://repo.taocilinux.org/">APT repository</a>.</p>
-</div>
-<figure class="shot">
-  <img src="Linux/assets/desktop.webp" alt="Taoci GNU/Linux running the Glaze desktop in QEMU, with a terminal open" width="1275" height="793">
-  <figcaption>Glaze on the ARM64 build, running in QEMU.</figcaption>
-</figure>
-<div class="prose">
-<h2>Projects</h2>
-<ul class="cards">
-  <li><h3><a href="Linux/">Taoci GNU/Linux</a></h3><p>Debian 13 with Glaze preinstalled, themed apps and a script that builds the live ISO.</p></li>
-  <li><h3><a href="https://glaze.mandrusia.tech/desktop/">GlazeDE</a></h3><p>Wayland desktop with a bottom taskbar, a Start menu and a GTK4 Settings app.</p></li>
-  <li><h3><a href="https://github.com/taocilinux/raku">Raku</a></h3><p>Phone and tablet shell, in early development. It replaces Glaze Mobile.</p></li>
-  <li><h3><a href="https://repo.taocilinux.org/">APT repository</a></h3><p>Signed Debian repository for Taoci packages: forky (testing) and trixie, amd64 and arm64.</p></li>
-</ul>
-<h2>About</h2>
-<p>Taoci is a small open-source project. Debian provides the kernel, the system packages and security updates. We work on the desktop, the default apps and how it all looks.</p>
-<p>Everything is in early beta. ARM64 builds are tested in QEMU. The x86_64 live ISO builds from source but has not been tried on real hardware yet. Development happens in the <a href="https://github.com/taocilinux">taocilinux</a> organisation on GitHub.</p>
-</div>
+<section class="join">
+  <div>
+    <h2>Try it and tell us</h2>
+    <p>Taoci is a small open-source project. Debian provides most of the packages, we work on the desktop, the kernel, the default apps and how it all looks.</p>
+    <p>A report from a real PC or laptop helps the most right now.</p>
+    <p class="actions"><a class="btn main" href="https://github.com/taocilinux/taoci-gnu-linux/issues/new">Report an issue</a> <a class="btn" href="https://github.com/taocilinux">Source on GitHub</a></p>
+  </div>
+  <div class="mark-slot last" aria-hidden="true"></div>
+</section>
 </main>
 <footer>
   <div class="foot-in">
-    <span>&copy; 2026 Taoci GNU/Linux. Based on Debian, not affiliated with the Debian Project.</span>
+    <span><span class="copyleft" aria-hidden="true">&copy;</span> Copyleft 2026 Taoci GNU/Linux, text and images <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>, code <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="license">GPL 3.0 or later</a>. Based on Debian, not affiliated with the Debian Project.</span>
     <nav aria-label="Footer">
       <a href="Linux/">Distribution</a>
-      <a href="https://glaze.mandrusia.tech/">Glaze</a>
+      <a href="https://glaze.mandrusia.com/">Glaze</a>
       <a href="https://repo.taocilinux.org/">APT repository</a>
       <a href="https://github.com/taocilinux">GitHub</a>
     </nav>
   </div>
 </footer>
+<script src="sky.js" defer></script>
+<script src="lists.js" defer></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var site = 'https://taocilinux.org/'; // full address, so a local preview shows real numbers too
+  function drop() { for (var i = 0; i < arguments.length; i++) $(arguments[i]).parentNode.remove(); }
   function ago(t) {
     var m = Math.round((Date.now() - t) / 60000);
     if (m < 60) return m + ' min';
@@ -81,18 +113,18 @@
     return Math.round(h / 24) + ' days';
   }
   // stats.json is written hourly by the Pages workflow (scripts/stats.py).
-  fetch('stats.json').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (v) {
+  fetch(site + 'stats.json').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (v) {
     $('s-commits').textContent = v.commits_30d.toLocaleString('en');
     $('s-total').textContent = v.commits_total.toLocaleString('en') + ' in total, across ' + v.repos + ' repositories';
     $('s-last').textContent = ago(Date.parse(v.last_push));
     $('s-last-l').textContent = 'since the last commit (' + v.last_repo + ')';
-  }, function () {});
-  fetch('taoci-apt/dists/forky/main/binary-amd64/Packages').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+  }).catch(function () { drop('s-commits', 's-last'); });
+  fetch(site + 'taoci-apt/dists/forky/main/binary-amd64/Packages').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
     $('s-pkgs').textContent = (t.match(/^Package:/gm) || []).length;
-  }, function () {});
-  fetch('taoci-apt/dists/forky/Release').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+  }).catch(function () { drop('s-pkgs'); });
+  fetch(site + 'taoci-apt/dists/forky/Release').then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
     var d = /^Date: (.+)$/m.exec(t); if (d) $('s-apt').textContent = ago(Date.parse(d[1]));
-  }, function () {});
+  }).catch(function () { drop('s-apt'); });
 })();
 </script>
 </body>

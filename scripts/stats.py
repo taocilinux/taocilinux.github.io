@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write stats.json for the home page: commits in the last 30 days, all-time
-commits and the last push, over the organisation's public repositories.
+commits, the last push and the newest open issues, over the organisation's
+public repositories.
 
 Runs in the Pages workflow with GH_TOKEN set, so visitors never call the
 GitHub API themselves (its anonymous limit is 60 requests an hour per IP).
@@ -45,10 +46,17 @@ def main(out):
     repos = [r for r in repos if not r["archived"] and not r["fork"]]
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     recent = total = 0
+    issues = []
     for r in repos:
         base = f"repos/{ORG}/{r['name']}/commits"
         recent += count(f"{base}?since={since}")
         total += count(base)
+        if r["open_issues_count"]:  # GitHub counts pull requests as issues
+            batch, _ = get(f"repos/{ORG}/{r['name']}/issues?state=open&per_page=100")
+            issues += [{"title": i["title"], "url": i["html_url"], "date": i["created_at"],
+                        "repo": r["name"], "labels": [l["name"] for l in i["labels"]]}
+                       for i in batch if "pull_request" not in i]
+    issues.sort(key=lambda i: i["date"], reverse=True)
     last = max(repos, key=lambda r: r["pushed_at"])
     stats = {
         "commits_30d": recent,
@@ -56,6 +64,7 @@ def main(out):
         "repos": len(repos),
         "last_push": last["pushed_at"],
         "last_repo": last["name"],
+        "issues": issues[:20],
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     with open(out, "w") as f:
