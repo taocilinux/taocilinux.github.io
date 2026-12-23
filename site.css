@@ -121,6 +121,9 @@ blockquote { margin: 0 0 16px; padding-left: 14px; border-left: 3px solid var(--
 .toc ul { margin: 0; padding-left: 18px; }
 .toc ul ul { padding-left: 16px; }
 
+/* On a short page the footer sits at the bottom of the window. */
+body { min-height: 100vh; min-height: 100svh; }
+footer { position: sticky; top: 100vh; }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .foot-in { max-width: 62rem; margin: 0 auto; padding: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 .foot-in nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
