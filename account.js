@@ -10,6 +10,8 @@
     .then((res) => { if (!res.ok) throw 0; return res.json(); })
     .then((me) => {
       show(me && me.username);
+      const write = document.getElementById('write'); // on the Blog page, for people who may post
+      if (write) write.hidden = !(me && me.blog);
       try { me ? localStorage.setItem('account', me.username) : localStorage.removeItem('account'); } catch {}
     })
     .catch(() => {});
