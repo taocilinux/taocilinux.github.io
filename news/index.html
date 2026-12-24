@@ -37,7 +37,22 @@
 <h1>News</h1>
 <p class="lead">What changed in Taoci and Glaze.</p>
 <div id="write" hidden><p class="actions"><a class="btn main" href="https://community.taocilinux.org/blog/new?kind=news">Write news</a> <a class="btn" href="https://community.taocilinux.org/blog">Drafts and posts</a></p></div>
-<p class="note">No news yet.</p>
+<article class="post" id="what-changed-in-taoci-gnu-linux" data-entry>
+<div class="meta"><time datetime="2026-12-24">24 December 2026</time></div>
+<h2 class="name">What changed in Taoci GNU/Linux</h2>
+<figure class="shot">
+  <img src="images/what-changed-in-taoci-gnu-linux/taoci-grub-menu.webp" alt="Taoci Custom GRUB" width="1600" height="900">
+</figure>
+<h3>Taoci GNU/Linux Version 26.12</h3>
+<p>Taoci 26.12 is the first beta release. It is based on Debian testing (forky) and ships with GlazeDE.</p>
+<ul>
+<li>Frozen release snapshot at repo.taocilinux.org, with suites 26.12, 26.12-updates and 26.12-security. The <code>current</code> alias points at the newest.</li>
+<li>Boot menu uses the Taoci splash for syslinux and GRUB, with a recovery entry for each kernel.</li>
+<li>Btrfs snapshots through Snapper and a rollback tool.</li>
+<li>Taoci tuning: zram as swap, and a higher <code>vm.max_map_count</code> for games.</li>
+</ul>
+<p>Taoci is an early beta. The x86_64 ISO and the ARM64 builds are tested in virtual machines. To build an image or report a bug, see build/README.md in the taoci-gnu-linux repository.</p>
+</article>
 </div>
 </main>
 <footer>
